@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <script>
+      (() => {
+        const url = new URL(location.href);
+        const query = url.searchParams;
+        if (!query.has("engine") && !query.has("token")) return;
+        window.__radiaJoin = { origin: query.get("engine"), token: query.get("token") || "" };
+        query.delete("token");
+        query.delete("engine");
+        history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/radia-studio/cinema/polyu/cover.jpg?v=2.1"
+      fetchpriority="high"
+    />
+    <link rel="manifest" href="/radia-studio/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/radia-studio/apple-touch-icon.png" />
+    <title>Radia Studio v2.1.1</title>
+    <link rel="icon" href="/radia-studio/assets/radia.svg" />
+    <script type="module" crossorigin src="/radia-studio/assets/index-B8JVQ7cR.js"></script>
+    <link rel="modulepreload" crossorigin href="/radia-studio/assets/react-ByZNCTxf.js">
+    <link rel="modulepreload" crossorigin href="/radia-studio/assets/geometry-core-DRN63noE.js">
+    <link rel="modulepreload" crossorigin href="/radia-studio/assets/geometry-D073FTQh.js">
+    <link rel="modulepreload" crossorigin href="/radia-studio/assets/data-ux7mA3Gi.js">
+    <link rel="modulepreload" crossorigin href="/radia-studio/assets/studio-DiJLD6CF.js">
+    <link rel="stylesheet" crossorigin href="/radia-studio/assets/index-CthpUewZ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
